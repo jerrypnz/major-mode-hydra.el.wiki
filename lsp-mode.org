@@ -1,6 +1,7 @@
 The following hydra works for any major mode using LSP, regardless of language. It does call out to another hydra I have in my config (hydra-flycheck, which I found on the hydra github wiki), so you'll want to change that, maybe add flycheck features directly under that column.
 
-`(major-mode-hydra-bind typescript-mode "Buffer"
+#+BEGIN_SRC emacs-lisp
+(major-mode-hydra-bind typescript-mode "Buffer"
   ("d" lsp-describe-thing-at-point)
   ("bf" lsp-format-buffer)
   ("i" lsp-info-under-point)
@@ -20,5 +21,6 @@ The following hydra works for any major mode using LSP, regardless of language. 
   ("gi" lsp-goto-implementation)
   ("gt" lsp-goto-type-definition)
   ("jn" lsp-ui-peek-jump-forward)
-  ("jp" lsp-ui-peek-jump-backward))`
+  ("jp" lsp-ui-peek-jump-backward))
+#+END_SRC
 
