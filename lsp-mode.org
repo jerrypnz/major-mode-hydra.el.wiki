@@ -1,4 +1,6 @@
-The following hydra works for any major mode using LSP, regardless of language. It does call out to another hydra I have in my config (hydra-flycheck, which I found on the hydra github wiki), so you'll want to change that, maybe add flycheck features directly under that column. Here I am binding the major-mode-hydra to the typescript major mode (I use the exact same hydra for c-mode, typescript-mode, js2-mode, and soon to be php-mode, as all are configured with LSP).
+The following hydra works for any major mode using LSP, regardless of language. It does call out to another hydra I have in my config (hydra-flycheck, which I also put below). 
+
+Here I am binding the major-mode-hydra to the typescript major mode (I use the exact same hydra for c-mode, typescript-mode, js2-mode, and soon to be php-mode, as all are configured with LSP).
 
 #+BEGIN_SRC emacs-lisp
 (major-mode-hydra-bind typescript-mode "Buffer"
@@ -24,3 +26,16 @@ The following hydra works for any major mode using LSP, regardless of language. 
   ("jp" lsp-ui-peek-jump-backward))
 #+END_SRC
 
+#+BEGIN_SRC emacs-lisp
+(defhydra hydra-flycheck
+  (:pre (progn (setq hydra-lv t) (flycheck-list-errors))
+        :post (progn (setq hydra-lv nil) (quit-windows-on "*Flycheck errors*"))
+        :hint nil)
+  "Errors"
+  ("f"  flycheck-error-list-set-filter                            "Filter")
+  ("j"  flycheck-next-error                                       "Next")
+  ("k"  flycheck-previous-error                                   "Previous")
+  ("gg" flycheck-first-error                                      "First")
+  ("G"  (progn (goto-char (point-max)) (flycheck-previous-error)) "Last")
+  ("q"  nil))
+#+END_SRC
