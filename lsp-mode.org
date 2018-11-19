@@ -1,6 +1,6 @@
 The following hydra works for any major mode using LSP, regardless of language. It does call out to another hydra I have in my config (hydra-flycheck, which I also put below). 
 
-Here I am binding the major-mode-hydra to the typescript major mode (I use the exact same hydra for c-mode, typescript-mode, js2-mode, and soon to be php-mode, as all are configured with LSP).
+Here I am binding the major-mode-hydra to typescript major mode (I use the exact same hydra for c-mode, typescript-mode, js2-mode, and soon to be php-mode, as all are configured with LSP).
 
 #+BEGIN_SRC emacs-lisp
 (major-mode-hydra-bind typescript-mode "Buffer"
